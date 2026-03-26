@@ -15,8 +15,21 @@ public class UnidadeController : ControllerBase
         _unidadeService = unidadeService;
     }
 
+    [HttpGet]
+    public IActionResult ListarUnidades()
+    {
+        try
+        {
+            var unidades = _unidadeService.ListarUnidades();
+            return Ok(unidades);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = "Erro ao listar unidades.", details = ex.Message });
+        }
+    }
+
     [HttpPost]
-    [ProducesResponseType(typeof(UnidadeResponse), StatusCodes.Status201Created)]
     public IActionResult AdicionarUnidade([FromBody] UnidadeRequest request)
     {
         try
@@ -31,20 +44,6 @@ public class UnidadeController : ControllerBase
         catch (Exception ex)
         {
             return StatusCode(500, new { message = "Erro ao criar unidade.", details = ex.Message });
-        }
-    }
-
-    [HttpGet]
-    public IActionResult ListarUnidades()
-    {
-        try
-        {
-            var unidades = _unidadeService.ListarUnidades();
-            return Ok(unidades);
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new { message = "Erro ao listar unidades.", details = ex.Message });
         }
     }
 
