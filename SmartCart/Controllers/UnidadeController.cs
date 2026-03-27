@@ -16,11 +16,11 @@ public class UnidadeController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult ListarUnidades()
+    public async Task<IActionResult> ListarUnidades()
     {
         try
         {
-            var unidades = _unidadeService.ListarUnidades();
+            var unidades = await _unidadeService.ListarUnidades();
             return Ok(unidades);
         }
         catch (Exception ex)
@@ -30,11 +30,11 @@ public class UnidadeController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult AdicionarUnidade([FromBody] UnidadeRequest request)
+    public async Task<IActionResult> AdicionarUnidade([FromBody] UnidadeRequest request)
     {
         try
         {
-            _unidadeService.AdicionarUnidade(request);
+            await _unidadeService.AdicionarUnidade(request);
             return StatusCode(201, new { message = "Unidade adicionada com sucesso." });
         }
         catch (InvalidOperationException ex)
@@ -48,11 +48,11 @@ public class UnidadeController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public IActionResult EditarUnidade(int id, [FromBody] UnidadeRequest request)
+    public async Task<IActionResult> EditarUnidade(int id, [FromBody] UnidadeRequest request)
     {
         try
         {
-            _unidadeService.EditarUnidade(id, request);
+            await _unidadeService.EditarUnidade(id, request);
             return Ok(new { message = "Unidade editada com sucesso." });
         }
         catch (InvalidOperationException ex)
@@ -66,11 +66,11 @@ public class UnidadeController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public IActionResult DeletarUnidade(int id)
+    public async Task<IActionResult> DeletarUnidade(int id)
     {
         try
         {
-            _unidadeService.DeletarUnidade(id);
+            await _unidadeService.DeletarUnidade(id);
             return Ok(new { message = "Unidade deletada com sucesso." });
         }
         catch (InvalidOperationException ex)

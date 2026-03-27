@@ -14,10 +14,10 @@ public class UnidadeService
         _context = context;
     }
 
-    public void AdicionarUnidade(UnidadeRequest request)
+    public async Task AdicionarUnidade(UnidadeRequest request)
     {
         // Validar se já existe
-        var existe = _context.UnidadeAux.Any(u => u.Nome == request.Nome);
+        var existe = await _context.UnidadeAux.AnyAsync(u => u.Nome == request.Nome);
         if (existe)
             throw new InvalidOperationException("Já existe uma unidade com este nome.");
 
@@ -28,12 +28,12 @@ public class UnidadeService
         };
 
         _context.UnidadeAux.Add(unidade);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 
-    public List<UnidadeResponse> ListarUnidades()
+    public async Task<List<UnidadeResponse>> ListarUnidades()
     {
-        return _context.UnidadeAux
+        return await _context.UnidadeAux
             .AsNoTracking()
             .Select(u => new UnidadeResponse
             {
@@ -41,33 +41,33 @@ public class UnidadeService
                 Nome = u.Nome,
                 Abreviacao = u.Abreviacao
             })
-            .ToList();
+            .ToListAsync();
     }
 
-    public void EditarUnidade(int id, UnidadeRequest request)
+    public async Task EditarUnidade(int id, UnidadeRequest request)
     {
-        var unidade = _context.UnidadeAux.Find(id);
+        var unidade = await _context.UnidadeAux.FindAsync(id);
         if (unidade == null)
             throw new InvalidOperationException("Unidade não encontrada.");
 
         // Validar se já existe outro com mesmo nome
-        var existe = _context.UnidadeAux
-            .Any(u => u.Nome == request.Nome && u.Id != id);
+        var existe = await _context.UnidadeAux
+            .AnyAsync(u => u.Nome == request.Nome && u.Id != id);
         if (existe)
             throw new InvalidOperationException("Já existe uma unidade com este nome.");
 
         unidade.Nome = request.Nome;
         unidade.Abreviacao = request.Abreviacao;
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 
-    public void DeletarUnidade(int id)
+    public async Task DeletarUnidade(int id)
     {
-        var unidade = _context.UnidadeAux.Find(id);
+        var unidade = await _context.UnidadeAux.FindAsync(id);
         if (unidade == null)
             throw new InvalidOperationException("Unidade não encontrada.");
 
         _context.UnidadeAux.Remove(unidade);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 }

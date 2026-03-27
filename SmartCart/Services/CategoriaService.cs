@@ -14,11 +14,11 @@ public class CategoriaService
         _context = context;
     }
 
-    public void AdicionarCategoria(CategoriaRequest request)
+    public async Task AdicionarCategoria(CategoriaRequest request)
     {
-        var existe = _context.CategoriaAux.Any(u => u.Nome == request.Nome);
+        var existe = await _context.CategoriaAux.AnyAsync(u => u.Nome == request.Nome);
         if (existe)
-            throw new InvalidOperationException("Já existe uma unidade com este nome.");
+            throw new InvalidOperationException("Já existe uma categoria com este nome.");
 
         var categoria = new CategoriaAux
         {
@@ -26,44 +26,44 @@ public class CategoriaService
         };
 
         _context.CategoriaAux.Add(categoria);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 
-    public List<CategoriaResponse> ListarCategoria()
+    public async Task<List<CategoriaResponse>> ListarCategoria()
     {
-        return _context.UnidadeAux
+        return await _context.CategoriaAux
             .AsNoTracking()
             .Select(u => new CategoriaResponse
             {
                 Id = u.Id,
                 Nome = u.Nome
             })
-            .ToList();
+            .ToListAsync();
     }
 
-    public void EditarCategoria(int id, CategoriaRequest request)
+    public async Task EditarCategoria(int id, CategoriaRequest request)
     {
-        var categoria = _context.CategoriaAux.Find(id);
+        var categoria = await _context.CategoriaAux.FindAsync(id);
         if (categoria == null)
             throw new InvalidOperationException("Categoria não encontrada.");
 
         // Validar se já existe outro com mesmo nome
-        var existe = _context.CategoriaAux
-            .Any(u => u.Nome == request.Nome && u.Id != id);
+        var existe = await _context.CategoriaAux
+            .AnyAsync(u => u.Nome == request.Nome && u.Id != id);
         if (existe)
             throw new InvalidOperationException("Já existe uma categoria com este nome.");
 
         categoria.Nome = request.Nome;
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 
-    public void DeletarCategoria(int id)
+    public async Task DeletarCategoria(int id)
     {
-        var categoria = _context.CategoriaAux.Find(id);
+        var categoria = await _context.CategoriaAux.FindAsync(id);
         if (categoria == null)
             throw new InvalidOperationException("Categoria não encontrada.");
 
         _context.CategoriaAux.Remove(categoria);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
 }

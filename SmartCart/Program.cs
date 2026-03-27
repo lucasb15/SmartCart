@@ -10,6 +10,8 @@ builder.Services.AddDbContext<SmartCartContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("String de conexão 'DefaultConnection' não encontrada."))); // Configura o contexto do banco de dados para usar SQL Server, utilizando a string de conexão definida no appsettings.json
 
 builder.Services.AddScoped<UnidadeService>();
+builder.Services.AddScoped<CategoriaService>();
+builder.Services.AddScoped<ProdutoService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

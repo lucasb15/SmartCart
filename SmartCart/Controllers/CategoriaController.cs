@@ -5,7 +5,7 @@ using SmartCart.Services;
 
 namespace SmartCart.Controllers;
 
-[Controller]
+[ApiController]
 [Route("categoria")]
 public class CategoriaController : ControllerBase
 {
@@ -17,11 +17,11 @@ public class CategoriaController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult ListarCategorias()
+    public async Task<IActionResult> ListarCategorias()
     {
         try
         {
-            var categorias = _service.ListarCategoria();
+            var categorias = await _service.ListarCategoria();
             return Ok(categorias);
         }
         catch (Exception ex)
@@ -31,11 +31,11 @@ public class CategoriaController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult CriarCategoria([FromBody] CategoriaRequest request)
+    public async Task<IActionResult> CriarCategoria([FromBody] CategoriaRequest request)
     {
         try
         {
-            _service.AdicionarCategoria(request);
+            await _service.AdicionarCategoria(request);
             return StatusCode(201, new { message = "Categoria adicionada com sucesso." });
         }
         catch (InvalidOperationException ex)
@@ -49,12 +49,12 @@ public class CategoriaController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public ActionResult EditarCategoria(int id, [FromBody] CategoriaRequest request)
+    public async Task<IActionResult> EditarCategoria(int id, [FromBody] CategoriaRequest request)
     {
         try
         {
-            _service.EditarCategoria(id, request);
-            return Ok(new { message = "Unidade editada com sucesso." });
+            await _service.EditarCategoria(id, request);
+            return Ok(new { message = "Categoria editada com sucesso." });
         }
         catch (InvalidOperationException ex)
         {
@@ -67,11 +67,11 @@ public class CategoriaController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public ActionResult DeletarCategoria(int id)
+    public async Task<IActionResult> DeletarCategoria(int id)
     {
         try
         {
-            _service.DeletarCategoria(id);
+            await _service.DeletarCategoria(id);
             return Ok(new { message = "Categoria deletada com sucesso." });
         }
         catch (InvalidOperationException ex)
