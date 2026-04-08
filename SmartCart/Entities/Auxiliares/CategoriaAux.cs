@@ -9,4 +9,7 @@ public class CategoriaAux
     [MaxLength(50)]
     [Required]
     public string Nome { get; set; }
+
+    [MaxLength(200)]
+    public string Descricao { get; set; }
 }

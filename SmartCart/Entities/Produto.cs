@@ -23,4 +23,7 @@ public class Produto
     
     [ForeignKey(nameof(UnidadeId))]
     public UnidadeAux UnidadePadrao { get; set; }
+
+    [Column(TypeName = "decimal(10,2)")]
+    public decimal Preco { get; set; }
 }

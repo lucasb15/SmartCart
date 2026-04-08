@@ -39,7 +39,7 @@ public class UnidadeService
             {
                 Id = u.Id,
                 Nome = u.Nome,
-                Abreviacao = u.Abreviacao
+                Abreviacao = u.Abreviacao.ToUpper()
             })
             .ToListAsync();
     }

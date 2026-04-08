@@ -22,7 +22,8 @@ public class CategoriaService
 
         var categoria = new CategoriaAux
         {
-            Nome = request.Nome
+            Nome = request.Nome,
+            Descricao = request.Descricao
         };
 
         _context.CategoriaAux.Add(categoria);
@@ -36,7 +37,8 @@ public class CategoriaService
             .Select(u => new CategoriaResponse
             {
                 Id = u.Id,
-                Nome = u.Nome
+                Nome = u.Nome,
+                Descricao = u.Descricao
             })
             .ToListAsync();
     }
@@ -54,6 +56,7 @@ public class CategoriaService
             throw new InvalidOperationException("Já existe uma categoria com este nome.");
 
         categoria.Nome = request.Nome;
+        categoria.Descricao = request.Descricao;
         await _context.SaveChangesAsync();
     }
 

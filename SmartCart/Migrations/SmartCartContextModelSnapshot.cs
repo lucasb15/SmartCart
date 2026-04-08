@@ -30,6 +30,11 @@ namespace SmartCart.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -38,6 +43,86 @@ namespace SmartCart.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CategoriaAux");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descricao = "Frutas, legumes, tomates e verduras frescas",
+                            Nome = "Hortifruti"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descricao = "Cortes bovinos como patinho, aves, suínos e carnes para hambúrguer",
+                            Nome = "Açougue"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descricao = "Queijos, embutidos, leites, manteigas e iogurtes",
+                            Nome = "Frios e Laticínios"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descricao = "Pães, bolos, doces e salgados",
+                            Nome = "Padaria e Confeitaria"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Descricao = "Pratos prontos, empanados, sorvetes e polpas",
+                            Nome = "Congelados"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descricao = "Arroz, feijão, óleo, farinhas e massas",
+                            Nome = "Mercearia Básica"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descricao = "Biscoitos, chocolates, açúcares e sobremesas",
+                            Nome = "Mercearia Doce"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descricao = "Extratos, temperos, maionese e azeites",
+                            Nome = "Molhos e Condimentos"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Descricao = "Águas, sucos, refrigerantes e chás",
+                            Nome = "Bebidas"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Descricao = "Cervejas, vinhos e destilados",
+                            Nome = "Bebidas Alcoólicas"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Descricao = "Sabonetes, shampoos, desodorantes e cremes",
+                            Nome = "Higiene Pessoal"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Descricao = "Detergentes, desinfetantes, sabão em pó e utilidades",
+                            Nome = "Limpeza"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Descricao = "Rações e itens para animais de estimação",
+                            Nome = "Pet Shop"
+                        });
                 });
 
             modelBuilder.Entity("SmartCart.Entities.Auxiliares.UnidadeAux", b =>
@@ -61,6 +146,68 @@ namespace SmartCart.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("UnidadeAux");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Abreviacao = "UN",
+                            Nome = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Abreviacao = "PC",
+                            Nome = "Pacote"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Abreviacao = "CX",
+                            Nome = "Caixa"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Abreviacao = "DZ",
+                            Nome = "Dúzia"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Abreviacao = "BD",
+                            Nome = "Bandeja"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Abreviacao = "LT",
+                            Nome = "Lata"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Abreviacao = "KG",
+                            Nome = "Quilograma"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Abreviacao = "GR",
+                            Nome = "Grama"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Abreviacao = "L",
+                            Nome = "Litro"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Abreviacao = "ML",
+                            Nome = "Mililitro"
+                        });
                 });
 
             modelBuilder.Entity("SmartCart.Entities.ListaCompra", b =>
@@ -173,6 +320,9 @@ namespace SmartCart.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("Preco")
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<int>("UnidadeId")
                         .HasColumnType("int");
