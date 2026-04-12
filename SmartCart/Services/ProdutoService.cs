@@ -65,7 +65,8 @@ public class ProdutoService
                     Id = p.UnidadePadrao.Id,
                     Nome = p.UnidadePadrao.Nome,
                     Abreviacao = p.UnidadePadrao.Abreviacao
-                }
+                },
+                Preco = p.Preco
             })
             .ToListAsync();
     }

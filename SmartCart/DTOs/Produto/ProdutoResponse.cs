@@ -6,6 +6,8 @@ public class ProdutoResponse
     public string Nome { get; set; }
     public CategoriaResumo Categoria { get; set; }
     public UnidadeResumo Unidade { get; set; }
+
+    public decimal Preco { get; set; } = 0;
 }
 
 // Classes auxiliares (podem ficar no mesmo arquivo para organização)

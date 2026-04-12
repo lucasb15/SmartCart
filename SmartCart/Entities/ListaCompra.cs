@@ -21,4 +21,21 @@ public class ListaCompra
     public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
 
     public virtual ICollection<ListaCompraItem> Itens { get; set; } = new List<ListaCompraItem>();
+
+
+    public void RecalcularPrecos()
+    {
+        if(Itens == null || !Itens.Any())
+        {
+            PrecoTotalPrevisto = 0;
+            PrecoTotalFinal = 0;
+            return;
+        }
+
+        PrecoTotalPrevisto = Itens.Sum(i => i.Quantidade * i.PrecoUnitarioPrevisto);
+
+        PrecoTotalFinal = Itens
+            .Where(i => i.Comprado && i.PrecoUnitarioPago.HasValue)
+            .Sum(i => i.Quantidade * i.PrecoUnitarioPago.Value);
+    }
 }
